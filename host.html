@@ -120,10 +120,11 @@ $("qrBig").src = $("qrSmall").src = qr.createDataURL(8, 2);
 $("url").textContent = joinUrl.replace(/^https?:\/\//, "");
 $("codeSmall").textContent = code;
 
-for (let i = 0; i < 19; i++) {
+document.documentElement.style.setProperty("--bins", 2 * STEPS + 1);
+for (let i = 0; i <= 2 * STEPS; i++) {
   ["binsH", "binsV"].forEach(id => {
     const b = document.createElement("div");
-    b.className = "bin" + (i === 9 ? " mid" : "");
+    b.className = "bin" + (i === STEPS ? " mid" : "");
     $(id).appendChild(b);
   });
 }
@@ -215,9 +216,9 @@ function render() {
   list.forEach(p => {
     const d = document.createElement("div");
     d.className = "dot";
-    d.textContent = label(p, round === 1 ? 9 : 12);
+    d.textContent = label(p, 12);
     d.title = p.name;
-    bins[positionOf(p, round) + 9].appendChild(d);
+    bins[positionOf(p, round) + STEPS].appendChild(d);
   });
 }
 
@@ -232,7 +233,7 @@ function drawWheel(list, label) {
     d.textContent = label(p, 12);
     d.title = p.name;
     w.appendChild(d);
-    const nx = positionOf(p, 1) / 9, ny = positionOf(p, 2) / 9;
+    const nx = positionOf(p, 1) / STEPS, ny = positionOf(p, 2) / STEPS;
     return { d, x: size / 2 + nx * Math.sqrt(1 - ny * ny / 2) * reach, y: size / 2 + ny * Math.sqrt(1 - nx * nx / 2) * reach, w: d.offsetWidth, h: d.offsetHeight };
   });
   // Nudge overlapping names apart so everyone can be read.

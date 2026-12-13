@@ -119,7 +119,7 @@ function render() {
   }
   if (round && !wheel) {
     const R = ROUNDS[round], pos = positionOf({ a: answers }, round);
-    $("me").style.left = ((pos + 9) / 18 * 100) + "%";
+    $("me").style.left = ((pos + STEPS) / (2 * STEPS) * 100) + "%";
     // Preference names only appear once the round is finished.
     $("endA").textContent = live ? "" : R.a.name;
     $("endB").textContent = live ? "" : R.b.name;
